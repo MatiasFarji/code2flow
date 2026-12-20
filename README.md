@@ -1,6 +1,6 @@
 ![code2flow logo](https://raw.githubusercontent.com/scottrogowski/code2flow/master/assets/code2flowlogo.png)
 
-![Version 2.5.1](https://img.shields.io/badge/version-2.5.1-brightgreen) ![Build passing](https://img.shields.io/badge/build-passing-brightgreen) ![Coverage 100%](https://img.shields.io/badge/coverage-100%25-brightgreen) ![License MIT](https://img.shields.io/badge/license-MIT-green])
+![Version 2.5.2](https://img.shields.io/badge/version-2.5.2-brightgreen) ![Build passing](https://img.shields.io/badge/build-passing-brightgreen) ![Coverage 100%](https://img.shields.io/badge/coverage-100%25-brightgreen) ![License MIT](https://img.shields.io/badge/license-MIT-green])
 
 Code2flow generates [call graphs](https://en.wikipedia.org/wiki/Call_graph) for dynamic programming language. Code2flow supports Python, JavaScript, Ruby, and PHP.
 
@@ -26,8 +26,24 @@ Installation
 ------------
 
 ```bash
-pip3 install code2flow
+pip3 install git+https://github.com/MatiasFarji/code2flow.git
 ```
+
+Uninstall
+------------
+
+```bash
+pip3 uninstall code2flow
+```
+
+Upgrade
+------------
+
+```bash
+pip3 install --upgrade git+https://github.com/MatiasFarji/code2flow.git
+```
+
+
 
 If you don't have it already, you will also need to install graphviz. Installation instructions can be found [here](https://graphviz.org/download/).
 

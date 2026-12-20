@@ -1,5 +1,9 @@
 # Code2flow CHANGELOG
 
+## [2.5.2] - 2026-12-20
+- Minor fix update on ecma version for acorn
+- Minor README updates for fork installation
+
 ## [2.5.1] - 2023-01-08
 - Minor fix for installing code2flow in windows environments
 - Minor README updates and typo corrections
