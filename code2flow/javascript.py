@@ -30,9 +30,12 @@ def walk(tree):
     ret = []
     if type(tree) == list:
         for el in tree:
-            if el.get('type'):
-                ret.append(el)
-                ret += walk(el)
+            try:
+                if el.get('type'):
+                    ret.append(el)
+                    ret+= walk(el)
+            except:
+                pass
     elif type(tree) == dict:
         for k, v in tree.items():
             if type(v) == dict and v.get('type'):
@@ -131,7 +134,11 @@ def process_assign(element):
         return []
 
     if target['init']['type'] == 'NewExpression':
-        token = target['id']['name']
+        if 'name' in target['id'] :
+            token = target['id']['name']
+        else:
+            return []
+
         call = get_call_from_func_element(target['init'])
         if call:
             return [Variable(token, call, lineno(element))]
@@ -333,8 +340,10 @@ class Javascript(BaseLanguage):
             is_constructor = True
         elif tree['type'] == 'FunctionDeclaration':
             token = tree['id']['name']
-        elif tree['type'] == 'MethodDefinition':
+        elif tree['type'] == 'MethodDefinition' and  'name' in tree['key']:
             token = tree['key']['name']
+        elif tree['type'] == 'MethodDefinition' and  'name' not in tree['key'] :
+            return []
 
         if tree['type'] == 'FunctionDeclaration':
             full_node_body = tree['body']
